@@ -1,0 +1,37 @@
+{
+  "name": "North Sea Emissions",
+  "dataColors": ["#257DE0", "#F47230", "#00B894", "#F2A600", "#6C5CE7", "#E84393", "#5F6B7A", "#0A3D62", "#74B9FF", "#FAB1A0"],
+  "background": "#FFFFFF",
+  "foreground": "#1F2A37",
+  "tableAccent": "#257DE0",
+  "good": "#00B894",
+  "bad": "#F47230",
+  "neutral": "#F2A600",
+  "textClasses": {
+    "callout": { "fontSize": 26, "fontFace": "Segoe UI Semibold", "color": "#0F2A44" },
+    "title": { "fontSize": 12, "fontFace": "Segoe UI Semibold", "color": "#0F2A44" },
+    "header": { "fontSize": 12, "fontFace": "Segoe UI Semibold", "color": "#0F2A44" },
+    "label": { "fontSize": 10, "fontFace": "Segoe UI", "color": "#4B5563" }
+  },
+  "visualStyles": {
+    "*": {
+      "*": {
+        "background": [{ "show": true, "color": { "solid": { "color": "#FFFFFF" } }, "transparency": 0 }],
+        "border": [{ "show": true, "color": { "solid": { "color": "#DDE3EA" } }, "radius": 8 }],
+        "title": [{ "show": true, "fontColor": { "solid": { "color": "#0F2A44" } }, "fontSize": 12 }]
+      }
+    },
+    "page": {
+      "*": {
+        "background": [{ "color": { "solid": { "color": "#F3F6FA" } }, "transparency": 0 }],
+        "outspace": [{ "color": { "solid": { "color": "#E6EBF1" } } }]
+      }
+    },
+    "textbox": {
+      "*": {
+        "background": [{ "show": false }],
+        "border": [{ "show": false }]
+      }
+    }
+  }
+}
