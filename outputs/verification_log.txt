@@ -1,18 +1,21 @@
-﻿PASS  production rows loaded = raw rows  [136,516]
-PASS  annual offshore boe matches raw recompute (all years)  [52 years]
-PASS  2024 hand calculation within 0.1% of table  [399.86 vs 399.86 MMboe]
-PASS  annual upstream emissions match raw recompute (all years)  [35 years]
-PASS  refineries and gas distribution excluded
-PASS  2024 upstream = 12.63 MtCO2e (hand-added from category values)  [12.6286]
-PASS  intensity = MtCO2e*1000 / MMboe for every year
-PASS  intensity years contiguous 1990-2024, no duplicates
-PASS  no missing values in intensity table (except first-year YoY)
-PASS  partial year 2026 excluded from intensity
-PASS  YoY % from SQL LAG matches pandas
-PASS  regional shares sum to ~100% each year
-PASS  region table total = all complete-year production  [46,650 MMboe]
-PASS  field-reported flaring tracks DESNZ flaring emissions (r > 0.95)  [r = 0.996, 8 years 2017-2024]
-PASS  production peaks in 1999 or 2000  [peak year 2000]
-PASS  peak output about 4.5 million boe/day (4.0-5.0)  [4.54 MMboe/d]
+============================= test session starts ==============================
+collecting ... collected 16 items
 
-ALL CHECKS PASSED
+tests/test_verification.py::test_every_raw_production_row_is_loaded PASSED [  6%]
+tests/test_verification.py::test_annual_production_matches_raw_files PASSED [ 12%]
+tests/test_verification.py::test_2024_production_matches_hand_calculation PASSED [ 18%]
+tests/test_verification.py::test_annual_emissions_match_raw_files PASSED [ 25%]
+tests/test_verification.py::test_only_upstream_categories_are_counted PASSED [ 31%]
+tests/test_verification.py::test_2024_emissions_match_hand_added_total PASSED [ 37%]
+tests/test_verification.py::test_intensity_formula PASSED                [ 43%]
+tests/test_verification.py::test_intensity_covers_every_year_once PASSED [ 50%]
+tests/test_verification.py::test_intensity_has_no_missing_values PASSED  [ 56%]
+tests/test_verification.py::test_partial_year_is_left_out PASSED         [ 62%]
+tests/test_verification.py::test_year_on_year_changes_match_pandas PASSED [ 68%]
+tests/test_verification.py::test_regional_shares_add_up_to_100 PASSED    [ 75%]
+tests/test_verification.py::test_regions_add_up_to_total_production PASSED [ 81%]
+tests/test_verification.py::test_field_flaring_tracks_government_flaring PASSED [ 87%]
+tests/test_verification.py::test_production_peaks_in_1999_or_2000 PASSED [ 93%]
+tests/test_verification.py::test_peak_output_is_about_4_5_million_boe_a_day PASSED [100%]
+
+============================= 16 passed in 14.62s ==============================
