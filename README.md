@@ -98,7 +98,7 @@ Intensity in kg CO2e per boe = MtCO2e x 1000 / million boe.
 
 ## Run it yourself
 
-You need Python 3.11 or newer and the two raw files (see `data/raw/README.md`).
+You need Python 3.12 or newer and the two raw files (see `data/raw/README.md`).
 
 ```bash
 pip install -r requirements.txt
