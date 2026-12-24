@@ -19,4 +19,4 @@ jobs:
         with:
           python-version: "3.13"
       - run: pip install ruff==0.16.9
-      - run: ruff check src tests
+      - run: ruff check .
