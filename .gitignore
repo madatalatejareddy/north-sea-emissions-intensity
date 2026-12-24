@@ -4,6 +4,8 @@ data/raw/*
 # Rebuilt by src/01_build_database.py
 data/processed/north_sea.db
 __pycache__/
+.pytest_cache/
+.ruff_cache/
 *.pbix.bak
 # Personal notes (kept on this laptop only, never published)
 docs/

@@ -1,5 +1,7 @@
 # UK North Sea: oil and gas production vs upstream emissions
 
+[![lint](https://github.com/madatalatejareddy/north-sea-emissions-intensity/actions/workflows/lint.yml/badge.svg)](https://github.com/madatalatejareddy/north-sea-emissions-intensity/actions/workflows/lint.yml)
+
 **Is the UK North Sea getting cleaner per barrel as output falls?**
 This project joins two public datasets, field-level production from the North Sea Transition Authority (NSTA) and the UK government's greenhouse gas inventory (DESNZ), and measures upstream emissions per barrel of oil equivalent (boe) from 1990 to 2024.
 
@@ -77,7 +79,7 @@ Download links and file names are in `data/raw/README.md`. Raw files are not sto
 2. **Scope the emissions.** From the DESNZ "Oil and gas supply" subsector I keep platforms, flaring, venting, exploration drilling, terminals and processing terminals. **Refineries and gas distribution are excluded** because they are downstream. The script stops if it meets a category it has not been told how to classify.
 3. **Convert production to barrels of oil equivalent.** Oil plus gas condensate: 1 m3 = 6.28981 barrels. Gas: 6,000 scf = 1 boe (industry convention), which is 5.886 boe per thousand standard m3.
 4. **Analyse (SQL, `sql/`).** Seven queries using joins, CTEs and window functions (`LAG`, `FIRST_VALUE`, `RANK`, `SUM() OVER`). Each result is exported as a CSV for Power BI in `outputs/powerbi/`.
-5. **Verify (`src/03_verify.py`).** 16 checks recompute the key numbers straight from the raw files with plain pandas and fail loudly on any mismatch (annual production, annual emissions, intensity, year-on-year changes, regional shares, sanity ranges such as the production peak).
+5. **Verify (`pytest`, `tests/`).** 16 tests recompute the key numbers with plain pandas instead of the project's SQL, starting from the raw files for production and emissions, and fail on any mismatch (annual production, annual emissions, intensity, year-on-year changes, regional shares, sanity ranges such as the production peak). `src/03_verify.py` runs the same tests as step 3 of the pipeline.
 
 Intensity in kg CO2e per boe = MtCO2e x 1000 / million boe.
 
@@ -104,17 +106,21 @@ python src/03_verify.py --production data/raw/<production csv> --emissions data/
 python src/04_make_charts.py
 ```
 
-`03_verify.py` prints PASS or FAIL for each check. To keep a record, run it with `> outputs/verification_log.txt` on the end.
+`03_verify.py` prints PASSED or FAILED for each test. To keep a record, run it with `> outputs/verification_log.txt` on the end.
+
+With both files in `data/raw/` and steps 1 and 2 done, `pytest` on its own runs the same tests. Without the raw files the tests are skipped, not passed.
 
 ## Repository layout
 
 ```
 src/        Python: build database, run SQL, verify, charts
+tests/      16 pytest tests that recompute and check the results
 sql/        the seven analysis queries
 outputs/    powerbi/ (CSVs for the dashboard), charts/ (PNG previews) and dashboard/ (PDF and page screenshots)
 powerbi/    the Power BI report (.pbix), its theme, and the build guide with DAX measures
 data/raw/   download instructions (raw files not stored)
 LICENSE     MIT licence for the code
+.github/    workflow that lints the code on every push
 ```
 
 ## What I would do next
