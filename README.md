@@ -98,8 +98,16 @@ Intensity in kg CO2e per boe = MtCO2e x 1000 / million boe.
 
 ## Run it yourself
 
+You need Python 3.11 or newer and the two raw files (see `data/raw/README.md`).
+
 ```bash
 pip install -r requirements.txt
+python run_all.py --production data/raw/<production csv> --emissions data/raw/final-greenhouse-gas-emissions-2024-by-source-datasets.xlsx
+```
+
+`run_all.py` runs the four steps in order and stops at the first one that fails. To run them one at a time:
+
+```bash
 python src/01_build_database.py --production data/raw/<production csv> --emissions data/raw/final-greenhouse-gas-emissions-2024-by-source-datasets.xlsx
 python src/02_run_sql.py
 python src/03_verify.py --production data/raw/<production csv> --emissions data/raw/final-greenhouse-gas-emissions-2024-by-source-datasets.xlsx
@@ -113,6 +121,7 @@ With both files in `data/raw/` and steps 1 and 2 done, `pytest` on its own runs 
 ## Repository layout
 
 ```
+run_all.py  runs the whole pipeline with one command
 src/        Python: build database, run SQL, verify, charts
 tests/      16 pytest tests that recompute and check the results
 sql/        the seven analysis queries
