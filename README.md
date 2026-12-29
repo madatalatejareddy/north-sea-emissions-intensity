@@ -23,6 +23,8 @@ Tools: **Python** (pandas) for cleaning and loading, **SQL** (SQLite) for the an
 
 A likely explanation is the one usually given for mature basins: platforms, terminals and processing carry fixed energy needs, so emissions fall more slowly than output. This project shows the pattern but does **not** test that explanation.
 
+**See the working:** the [walkthrough notebook](notebooks/walkthrough.ipynb) rebuilds the -58%, -42% and +38% step by step from the CSVs in this repo. GitHub shows it with its results, so there is nothing to install.
+
 ## How this compares with NSTA's published figures
 
 The NSTA publishes its own emissions monitoring. The trends here line up with it closely; the intensity level does not.
@@ -118,12 +120,20 @@ python src/04_make_charts.py
 
 With both files in `data/raw/` and steps 1 and 2 done, `pytest` on its own runs the same tests. Without the raw files the tests are skipped, not passed.
 
+To run the walkthrough notebook yourself you don't need the raw files, only Jupyter:
+
+```bash
+pip install -r requirements.txt notebook
+jupyter notebook notebooks/walkthrough.ipynb
+```
+
 ## Repository layout
 
 ```
 run_all.py  runs the whole pipeline with one command
 src/        Python: build database, run SQL, verify, charts
 tests/      16 pytest tests that recompute and check the results
+notebooks/  walkthrough of the headline numbers, runs without the raw data
 sql/        the seven analysis queries
 outputs/    powerbi/ (CSVs for the dashboard), charts/ (PNG previews) and dashboard/ (PDF and page screenshots)
 powerbi/    the Power BI report (.pbix), its theme, and the build guide with DAX measures
